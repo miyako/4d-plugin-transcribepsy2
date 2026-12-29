@@ -1,3 +1,15 @@
 [submodule "4D-Plugin-SDK"]
 	path = 4D-Plugin-SDK
 	url = https://github.com/4d/4D-Plugin-SDK.git
+[submodule "4d-plugin-template"]
+	path = 4d-plugin-template
+	url = https://github.com/miyako/4d-plugin-template
+[submodule "speech-src"]
+	path = speech-src
+	url = https://github.com/tetherto/qvac-fabric-speech.cpp
+[submodule "fabric-ggml-src"]
+	path = fabric-ggml-src
+	url = https://github.com/tetherto/qvac-fabric-llm.cpp
+[submodule "miniaudio-src"]
+	path = miniaudio-src
+	url = https://github.com/mackron/miniaudio

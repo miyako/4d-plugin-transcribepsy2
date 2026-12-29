@@ -1,28 +1,64 @@
-# 4D プラグインのパイプラインと開発ガイド
+# TranscribePsy2 4D プラグイン
 
 [English](README.md) | 日本語
 
-正規の[エージェントスキル](SKILL.md)と
-[パイプライン生成ガイド](docs/plugin-pipeline.md)から始めてください。
-過去の [example](https://github.com/miyako/4d-plugin-template/tree/example)
-ブランチはこの契約と同期していません。リリース手順をコピーしないでください。
+[TranscribePsy2](https://huggingface.co/blog/qvac/transcribepsy2) モデルと
+[qvac-fabric-speech.cpp](https://github.com/tetherto/qvac-fabric-speech.cpp) の
+Parakeet エンジンによる、4D 上のオフライン音声認識プラグインです。
 
-正規の[プラグイン開発ガイド](.github/instructions/plugin-dev.instructions.md#required-github-secrets-for-release)には、利用者が実行する同梱の `scripts/set-release-secrets.sh` によるリリース認証情報の設定が含まれます。
+| プラットフォーム | バックエンド |
+|---|---|
+| macOS 13.3 以降（Apple シリコン） | Metal、CPU |
+| macOS 13.3 以降（Intel） | CPU（AVX2・FMA・F16C・BMI2 が必要） |
+| Windows x64 | CPU（AVX2・FMA・F16C・BMI2 が必要） |
 
-正規の[ネイティブプラグインのパイプライン生成](docs/plugin-pipeline.md)は、
-このリポジトリの `main` が管理します。追跡対象のテンプレート、制御された設定、
-共通の受け入れ検証と決定的な生成チェックを提供します。リリース用アクションは
-**Bump version**（ソースのみ更新）と **Build**（バージョン・タグ入力なし）の2つです。
-別の **Build and Test** ワークフローは署名なしの検証を行います。
-Build はネイティブビルド前に不変の実行対象リビジョンとバージョンの公開可否を
-事前確認し、パッケージ検証後にのみ `vVERSION` を公開します。
-`example` ブランチは実行可能なひな形として別途更新します。
-古い `miyako-4d-plugin-tutorial` ブランチは履歴であり、生成元ではありません。
+## インストール
 
-**Canonical checks** ワークフローはこのソースリポジトリをテスト・lint します。
-プラグインのビルド・署名・公開は行いません。
+[Releases](https://github.com/miyako/4d-plugin-transcribepsy2/releases) から
+`transcribe-<version>.zip`（macOS・Windows）または `.dmg`（macOS）をダウンロードし、
+`transcribe.bundle` をプロジェクトの `Plugins` フォルダーにコピーします。
 
-実際のチュートリアルは [4d-plugin-example](https://github.com/miyako/4d-plugin-example)
-にあり、この正規ソースをサブモジュールとして固定します。リポジトリ名や利用側の
-URL を変更する前に[リポジトリの互換性に関する注意](docs/plugin-pipeline.md#repository-identity-and-submodule-compatibility)
-を参照してください。
+## モデルの入手
+
+モデルはプラグインに含まれません。`.gguf` ファイルを1つダウンロードしてください。
+[0.6B（25言語）](https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs) または
+[250M（8言語）](https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs)。
+詳細は [docs/MODELS.md](docs/MODELS.md) を参照してください。
+
+## 使い方
+
+```4d
+var $model : Integer
+var $result : Object
+
+$model:=Transcribe Load model(File("/RESOURCES/model.gguf").platformPath)
+If ($model>0)
+	$result:=Transcribe File($model; File("/RESOURCES/speech.wav").platformPath)
+	If ($result.success)
+		ALERT($result.text)
+	Else
+		ALERT($result.error.message)
+	End if
+	Transcribe UNLOAD MODEL($model)
+Else
+	ALERT(JSON Stringify(Transcribe Get log))
+End if
+```
+
+対応する音声は WAV、FLAC、MP3 と生の PCM です。長い録音は区間に分けて処理します。
+全コマンドは [docs/COMMANDS.md](docs/COMMANDS.md)（英語）を参照してください。
+
+## 制限事項
+
+- 一括の文字起こしのみです。マイク入力やストリーミングには対応していません。
+- 話者ラベル、単語単位のタイムスタンプ、翻訳、日本語認識はありません。
+- コマンドはプリエンプティブプロセスでは使えません。長い処理は協調型のワーカーで
+  実行してください（処理中、コマンドは他のプロセスに実行を譲ります）。
+
+## ライセンス
+
+プラグインは [MIT](LICENSE) です。リンクしているライブラリは
+[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) を参照してください。モデルの重みには
+それぞれ独自の条件があります（各モデルカードを参照）。
+
+ビルド・テスト・リリースの手順: [docs/BUILD.md](docs/BUILD.md)

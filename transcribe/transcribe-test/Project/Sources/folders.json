@@ -1,0 +1,10 @@
+{
+	"Tests": {
+		"methods": [
+			"test_all",
+			"test_commands",
+			"test_inference",
+			"test_progress"
+		]
+	}
+}
