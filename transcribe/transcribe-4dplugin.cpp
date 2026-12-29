@@ -17,6 +17,9 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <dlfcn.h>
 #elif defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 
