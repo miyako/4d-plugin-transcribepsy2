@@ -1,6 +1,9 @@
 #include "audio.h"
 #include "common.h"
 
+#if defined(_WIN32) && !defined(NOMINMAX)
+#define NOMINMAX  // miniaudio includes windows.h
+#endif
 #define MA_NO_DEVICE_IO
 #define MA_NO_ENGINE
 #define MA_NO_NODE_GRAPH
