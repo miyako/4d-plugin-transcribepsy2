@@ -12,6 +12,8 @@ $audio:=$folder.file("jfk.wav")
 
 If ($model.exists)
 	
+	LOG EVENT:C667(Into system standard outputs:K38:9; "inference tests: running\n"; Information message:K38:1)
+	
 	$options:=New object:C1471("backend"; Transcribe backend cpu)
 	$handle:=Transcribe Load model($model.platformPath; $options)
 	ASSERT:C1129($handle>0)

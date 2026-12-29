@@ -1,28 +1,64 @@
-# 4D plugin pipeline and development guide
+# TranscribePsy2 4D plugin
 
 English | [日本語](README.ja.md)
 
-Start with the canonical [agent skill](SKILL.md) and
-[pipeline generation guide](docs/plugin-pipeline.md).
-The historical [example](https://github.com/miyako/4d-plugin-template/tree/example)
-branch is not synchronized with this contract; do not copy its release recipes.
+Offline speech-to-text inside 4D, using the
+[TranscribePsy2](https://huggingface.co/blog/qvac/transcribepsy2) models on the
+Parakeet engine of [qvac-fabric-speech.cpp](https://github.com/tetherto/qvac-fabric-speech.cpp).
 
-Canonical [plugin development guidance](.github/instructions/plugin-dev.instructions.md#required-github-secrets-for-release) includes release-credential setup with the bundled user-run `scripts/set-release-secrets.sh` helper.
+| Platform | Backends |
+|---|---|
+| macOS 13.3+, Apple Silicon | Metal, CPU |
+| macOS 13.3+, Intel | CPU (needs AVX2, FMA, F16C, BMI2) |
+| Windows x64 | CPU (needs AVX2, FMA, F16C, BMI2) |
 
-Canonical [native-plugin pipeline generation](docs/plugin-pipeline.md) is owned
-here on `main`: tracked templates, controlled configuration, shared acceptance
-helpers, and deterministic generation checks. The two release-facing actions are
-**Bump version** (source-only) and **Build** (no version/tag input).
-The separate **Build and Test** workflow provides unsigned checks.
-Build preflights the immutable dispatch revision and version availability before
-native work, and publishes `vVERSION` only after package verification.
-The `example` branch remains the runnable scaffold and is updated separately;
-the older `miyako-4d-plugin-tutorial` branch is historical, not a generation source.
+## Install
 
-The **Canonical checks** workflow tests/lints this source repository without
-building, signing or publishing plugins.
+Download `transcribe-<version>.zip` (macOS and Windows) or `.dmg` (macOS) from
+[Releases](https://github.com/miyako/4d-plugin-transcribepsy2/releases) and copy
+`transcribe.bundle` into your project's `Plugins` folder.
 
-The worked tutorial lives in [4d-plugin-example](https://github.com/miyako/4d-plugin-example)
-and pins this canonical source as a submodule. See the
-[repository compatibility notes](docs/plugin-pipeline.md#repository-identity-and-submodule-compatibility)
-before changing repository names or consumer URLs.
+## Get a model
+
+Models are not part of the plugin. Download one `.gguf` file:
+[0.6B, 25 languages](https://huggingface.co/qvac/TranscribePsy2-0.6B-ggufs) or
+[250M, 8 languages](https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub-ggufs).
+See [docs/MODELS.md](docs/MODELS.md).
+
+## Use
+
+```4d
+var $model : Integer
+var $result : Object
+
+$model:=Transcribe Load model(File("/RESOURCES/model.gguf").platformPath)
+If ($model>0)
+	$result:=Transcribe File($model; File("/RESOURCES/speech.wav").platformPath)
+	If ($result.success)
+		ALERT($result.text)
+	Else
+		ALERT($result.error.message)
+	End if
+	Transcribe UNLOAD MODEL($model)
+Else
+	ALERT(JSON Stringify(Transcribe Get log))
+End if
+```
+
+Audio: WAV, FLAC, MP3 and raw PCM. Long recordings are processed in windows.
+All commands are in [docs/COMMANDS.md](docs/COMMANDS.md).
+
+## Limitations
+
+- Batch transcription only: no live microphone or streaming input.
+- No speaker labels, no word-level timestamps, no translation, no Japanese.
+- Commands are not thread-safe for 4D preemptive processes. Run long jobs in a
+  cooperative worker; the commands yield while working.
+
+## Licences
+
+The plugin is [MIT](LICENSE). Linked libraries are listed in
+[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES). The model weights have their own
+terms: see each model card.
+
+Building, testing and releasing: [docs/BUILD.md](docs/BUILD.md).
