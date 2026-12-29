@@ -1,13 +1,10 @@
-# Native plugin workflow source
+# TranscribePsy2 4D plugin
 
-Read [SKILL.md](SKILL.md) before creating or updating plugin workflows.
-It is the canonical entrypoint even when this repository is a nested submodule.
-Consumer repositories must explicitly direct their root agent instructions to
-the pinned submodule's `SKILL.md`; nested instructions are not auto-discovery.
+The product specification is [DESIGN.md](DESIGN.md).
 
-Keep existing public paths and Git history available for pinned consumers.
-Generate workflows from `templates/plugin-pipeline` with
-`scripts/generate_plugin_pipeline.py`; never maintain a competing inline recipe.
-The release-facing display names are **Bump version** and **Build**.
-The separate unsigned **Build and Test** workflow is not a release action.
-See [docs/plugin-pipeline.md](docs/plugin-pipeline.md) for all acceptance gates.
+Before changing build, version or release workflows, read
+[4d-plugin-template/SKILL.md](4d-plugin-template/SKILL.md). Workflows and the
+helpers in `scripts/` are generated: never edit them by hand. Check drift with
+
+    python3 4d-plugin-template/scripts/generate_plugin_pipeline.py \
+      --config .github/plugin-pipeline.json --output . --check

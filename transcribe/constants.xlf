@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<xliff version="1.0" xmlns:d4="http://www.4d.com/d4-ns">
+<header>
+	<note>transcribe</note>
+</header>
+<group resname="themes">
+	<trans-unit id="transcribe-theme" resname="transcribe-theme" translate="no">
+		<source>Transcribe</source>
+	</trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="transcribe-theme">
+	<trans-unit d4:value="0:L" id="transcribe-0">
+		<source>Transcribe no error</source>
+	</trans-unit>
+	<trans-unit d4:value="-1:L" id="transcribe-1">
+		<source>Transcribe invalid handle</source>
+	</trans-unit>
+	<trans-unit d4:value="-2:L" id="transcribe-2">
+		<source>Transcribe model load failed</source>
+	</trans-unit>
+	<trans-unit d4:value="-3:L" id="transcribe-3">
+		<source>Transcribe unsupported audio</source>
+	</trans-unit>
+	<trans-unit d4:value="-4:L" id="transcribe-4">
+		<source>Transcribe audio decode failed</source>
+	</trans-unit>
+	<trans-unit d4:value="-5:L" id="transcribe-5">
+		<source>Transcribe invalid option</source>
+	</trans-unit>
+	<trans-unit d4:value="-6:L" id="transcribe-6">
+		<source>Transcribe busy</source>
+	</trans-unit>
+	<trans-unit d4:value="-7:L" id="transcribe-7">
+		<source>Transcribe cancelled</source>
+	</trans-unit>
+	<trans-unit d4:value="-8:L" id="transcribe-8">
+		<source>Transcribe engine error</source>
+	</trans-unit>
+	<trans-unit d4:value="-9:L" id="transcribe-9">
+		<source>Transcribe out of memory</source>
+	</trans-unit>
+	<trans-unit d4:value="auto:S" id="transcribe-10">
+		<source>Transcribe backend auto</source>
+	</trans-unit>
+	<trans-unit d4:value="cpu:S" id="transcribe-11">
+		<source>Transcribe backend cpu</source>
+	</trans-unit>
+	<trans-unit d4:value="metal:S" id="transcribe-12">
+		<source>Transcribe backend metal</source>
+	</trans-unit>
+	<trans-unit d4:value="f32:S" id="transcribe-13">
+		<source>Transcribe format f32</source>
+	</trans-unit>
+	<trans-unit d4:value="s16:S" id="transcribe-14">
+		<source>Transcribe format s16</source>
+	</trans-unit>
+</group>
+</xliff>

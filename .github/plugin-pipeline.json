@@ -1,0 +1,53 @@
+{
+  "build_dir": "transcribe/build",
+  "bundle_identifier": "com.4d.transcribe",
+  "dependencies": {
+    "allowed_licenses": [
+      "Apache-2.0",
+      "MIT",
+      "MIT-0"
+    ],
+    "components": {
+      "ggml": {
+        "license": "MIT",
+        "notice": "ggml.txt",
+        "platforms": [
+          "macos",
+          "windows"
+        ]
+      },
+      "miniaudio": {
+        "license": "MIT-0",
+        "notice": "miniaudio.txt",
+        "platforms": [
+          "macos",
+          "windows"
+        ]
+      },
+      "qvac-parakeet": {
+        "license": "Apache-2.0",
+        "notice": "qvac-parakeet.txt",
+        "platforms": [
+          "macos",
+          "windows"
+        ]
+      }
+    },
+    "copyleft_acknowledged": [],
+    "notices_dir": "THIRD-PARTY-NOTICES",
+    "profile": "static",
+    "windows": "none"
+  },
+  "macos_deployment_target": "13.3",
+  "native_tests": true,
+  "product": "transcribe",
+  "profile": "macos-universal-windows-x64",
+  "release_branch": "main",
+  "schema": 1,
+  "sdk_dir": "4D-Plugin-SDK",
+  "signing_environment": "release-signing",
+  "signing_policy": "developer-id",
+  "source_dir": "transcribe",
+  "startup_method": "test_all",
+  "test_project": "transcribe/transcribe-test/Project/transcribe.4DProject"
+}

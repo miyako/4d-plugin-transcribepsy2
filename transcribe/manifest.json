@@ -1,0 +1,56 @@
+{
+  "name": "transcribe",
+  "id": 23510,
+  "commands": [
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe Load model(&T;&J):L",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe UNLOAD MODEL(&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe Get model info(&L):J",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe Check model(&T;&J):J",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe File(&L;&T;&J):J",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe Data(&L;&O;&J):J",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe PCM(&L;&O;&J):J",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe ABORT(&L)",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe Get info:J",
+      "threadSafe": false
+    },
+    {
+      "theme": "Transcribe",
+      "syntax": "Transcribe Get log:C",
+      "threadSafe": false
+    }
+  ]
+}
